@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Happy Birthday Raj</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ff5f6d,#ffc371);display:flex;justify-content:center;align-items:center;height:100vh;color:white;text-align:center;overflow:hidden}
+.card{background:rgba(255,255,255,.15);padding:30px;border-radius:20px;backdrop-filter:blur(10px);max-width:700px}
+button{padding:12px 25px;border:none;border-radius:30px;font-size:18px;cursor:pointer}
+#msg{display:none;margin-top:20px;font-size:20px}
+.balloon{position:absolute;bottom:-80px;width:40px;height:55px;border-radius:50%;animation:up 10s linear infinite}
+.balloon:after{content:'';position:absolute;width:2px;height:50px;background:#fff;left:50%;top:55px}
+@keyframes up{to{transform:translateY(-120vh)}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+<div class="card">
+<h1>🎂 Happy Birthday Raj ❤️</h1>
+<p>Click the button below.</p>
+<button onclick="go()">Open Surprise 🎁</button>
+<div id="msg">
+<p>Dear Raj,<br><br>
+May your birthday bring happiness, success, good health and beautiful memories.
+Keep smiling and shining!<br><br>
+❤️ Happy Birthday! ❤️</p>
+</div>
+</div>
+<script>
+['#ff4d6d','#4dabf7','#ffd43b','#69db7c','#b197fc'].forEach((c,i)=>{
+ for(let j=0;j<4;j++){
+ let b=document.createElement('div');
+ b.className='balloon';
+ b.style.left=(Math.random()*100)+'vw';
+ b.style.background=c;
+ b.style.animationDuration=(8+Math.random()*5)+'s';
+ document.body.appendChild(b);
+ }});
+function go(){
+ document.getElementById('msg').style.display='block';
+ confetti({particleCount:250,spread:180});
+}
+</script>
+</body>
+</html>
